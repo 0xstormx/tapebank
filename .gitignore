@@ -1,0 +1,8 @@
+node_modules/
+dist/
+deweb-manifest.json
+.env
+.env.*
+*.log
+*.tsbuildinfo
+.vercel/

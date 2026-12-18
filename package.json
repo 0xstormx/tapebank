@@ -1,0 +1,30 @@
+{
+  "name": "tapebank",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Open-source multichain portfolio, ERC-6551 DeWEB container inspector, and whale watchlist for the TapeOut Protocol (BNB Chain, X Layer, Base).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "pack:deweb": "python scripts/deweb_pack.py dist"
+  },
+  "dependencies": {
+    "@walletconnect/ethereum-provider": "^2.26.2",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "viem": "^2.31.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.8",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.5.1",
+    "tailwindcss": "^4.1.8",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
