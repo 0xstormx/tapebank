@@ -241,6 +241,36 @@ export function requestWalletRescan(): void {
   }
 }
 
+function clearWalletConnectStorage(): void {
+  if (typeof window === 'undefined') return;
+  const stores: Storage[] = [];
+  try {
+    stores.push(window.localStorage);
+  } catch {
+    // ignore
+  }
+  try {
+    stores.push(window.sessionStorage);
+  } catch {
+    // ignore
+  }
+  const keyPattern = /^(wc@2:|walletconnect|w3m|@w3m\/|@appkit\/|wagmi\.)/i;
+  for (const store of stores) {
+    try {
+      const toRemove: string[] = [];
+      for (let i = 0; i < store.length; i++) {
+        const k = store.key(i);
+        if (k && keyPattern.test(k)) toRemove.push(k);
+      }
+      for (const k of toRemove) {
+        store.removeItem(k);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }
+}
+
 export async function connectWalletProvider(
   wallet: DiscoveredWallet
 ): Promise<WalletSession> {
@@ -278,6 +308,16 @@ export async function connectWalletProvider(
     walletName: wallet.name,
     readOnly: false,
     provider: wallet.provider,
+    disconnectFn: async () => {
+      // Revoke EIP-2255 site account permission where supported (MetaMask/OKX/Rabby)
+      await wallet.provider
+        .request({
+          method: 'wallet_revokePermissions',
+          params: [{ eth_accounts: {} }],
+        })
+        .catch(() => undefined);
+      clearWalletConnectStorage();
+    },
   };
 }
 
@@ -359,6 +399,7 @@ export async function connectWalletConnectV2(
         activeWcProvider = null;
       }
       await wcProvider.disconnect().catch(() => undefined);
+      clearWalletConnectStorage();
     },
   };
 }
