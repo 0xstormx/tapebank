@@ -51,7 +51,7 @@ export function EcosystemNftsTab({ data, prices }: EcosystemNftsTabProps) {
   useEffect(() => {
     void syncMarket(false);
     const id = window.setInterval(() => {
-      void syncMarket(true);
+      if (!document.hidden) void syncMarket(true);
     }, 15_000);
     return () => window.clearInterval(id);
   }, [syncMarket]);

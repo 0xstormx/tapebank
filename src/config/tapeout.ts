@@ -97,9 +97,9 @@ export const TAPE_CHAINS: Record<ChainKey, TapeChainConfig> = {
     accent: '#e2e8f0',
     explorerUrl: 'https://www.oklink.com/xlayer',
     rpcUrls: [
-      'https://xlayerrpc.okx.com',
       'https://rpc.xlayer.tech',
       'https://xlayer.drpc.org',
+      'https://xlayerrpc.okx.com',
     ],
     ecosystemNfts: [
       {

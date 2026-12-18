@@ -229,11 +229,18 @@ export function FlexCardModal({ open, data, onClose }: FlexCardModalProps) {
       heldParts.push(`${totalTransistors.toLocaleString('en-US')} Transistors`);
     }
 
+    const shareSiteUrl =
+      typeof window !== 'undefined' &&
+      window.location.origin.startsWith('http') &&
+      !['localhost', '127.0.0.1'].includes(window.location.hostname)
+        ? `${window.location.origin}${window.location.pathname}`
+        : 'https://0xstormx.github.io/tapebank/';
+
     const tweet = [
       `My TapeOut portfolio on TapeBank PRO (${tier.label}):`,
       ...(heldParts.length > 0 ? [`• ${heldParts.join(' · ')}`] : []),
       ``,
-      `Generate your card → https://tapebank.vercel.app`,
+      `Generate your card → ${shareSiteUrl}`,
     ].join('\n');
 
     window.open(

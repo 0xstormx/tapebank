@@ -326,6 +326,8 @@ async function probeRecentTct1SaleOkb(): Promise<number | null> {
   }
 }
 
+let nftMarketEndpointMissing = false;
+
 async function fetchOkxLiveFloorAndOffer(
   chain: string,
   slug: string
@@ -338,8 +340,10 @@ async function fetchOkxLiveFloorAndOffer(
   bestOfferUsd: number | null;
 } | null> {
   if (
+    nftMarketEndpointMissing ||
     typeof window === 'undefined' ||
-    !window.location.protocol.startsWith('http')
+    !window.location.protocol.startsWith('http') ||
+    window.location.hostname.endsWith('.github.io')
   ) {
     return null;
   }
@@ -350,6 +354,10 @@ async function fetchOkxLiveFloorAndOffer(
     url.searchParams.set('chain', chain);
     url.searchParams.set('slug', slug);
     const res = await fetch(url.toString(), { signal: ctrl.signal });
+    if (res.status === 404 || res.status === 405) {
+      nftMarketEndpointMissing = true;
+      return null;
+    }
     if (!res.ok) return null;
     const json = (await res.json()) as {
       floorPrice?: unknown;

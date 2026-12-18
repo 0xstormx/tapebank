@@ -75,7 +75,7 @@ const WALLET_CATALOG: WalletCatalogItem[] = [
     tileBg: '#fff7ef',
     tileBorder: '#f4dfd0',
     matchTerms: ['metamask'],
-    installUrl: 'https://metamask.io/download',
+    installUrl: 'https://metamask.com/download',
     mobileDeepLink: (url) =>
       `https://link.metamask.io/dapp/${url.replace(/^https?:\/\//, '')}`,
   },
@@ -106,7 +106,7 @@ const WALLET_CATALOG: WalletCatalogItem[] = [
     tileBg: '#071720',
     tileBorder: '#123243',
     matchTerms: ['bitget', 'bitkeep'],
-    installUrl: 'https://web3.bitget.com/en/wallet-download',
+    installUrl: 'https://web3.bitget.com/wallet-download',
   },
   {
     key: 'binance',
@@ -163,7 +163,7 @@ export function WalletModal({
     window.location.origin.startsWith('http') &&
     !isLocalHost
       ? window.location.href
-      : 'https://tapebank.vercel.app';
+      : 'https://0xstormx.github.io/tapebank/';
 
   useEffect(() => {
     if (!open) return;

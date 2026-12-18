@@ -303,7 +303,7 @@ export async function connectWalletConnectV2(
     window.location.origin.startsWith('http') &&
     !['localhost', '127.0.0.1'].includes(window.location.hostname)
       ? window.location.origin
-      : 'https://tapebank.vercel.app';
+      : 'https://0xstormx.github.io/tapebank/';
 
   const wcProvider = await EthereumProvider.init({
     projectId: cleanId,
